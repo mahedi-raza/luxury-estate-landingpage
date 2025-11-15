@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en" data-layout="split" data-theme="luxury" data-modules="hero,properties,categories,about,testimonials,locations,blog,cta,footer">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Dream Home with Confidence | Luxury Real Estate</title>
+    <meta name="description" content="Discover luxury apartments, family homes, and commercial spaces with our trusted real estate experts. 500+ homes sold, 1000+ happy clients. Find your perfect property today.">
+    <meta property="og:title" content="Find Your Dream Home with Confidence | Luxury Real Estate">
+    <meta property="og:description" content="Explore premium properties with confidence. Luxury apartments, family homes, and commercial spaces in prime locations.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://luxuryrealestate.com">
+    <meta property="og:image" content="https://luxuryrealestate.com/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Find Your Dream Home with Confidence">
+    <meta name="twitter:description" content="Discover luxury properties with our trusted real estate experts.">
+    <link rel="canonical" href="https://luxuryrealestate.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "Luxury Real Estate",
+        "description": "Premium real estate services for luxury properties",
+        "url": "https://luxuryrealestate.com",
+        "telephone": "+1-555-0123",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Luxury Avenue",
+            "addressLocality": "Manhattan",
+            "addressRegion": "NY",
+            "postalCode": "10001"
+        }
+    }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, rgba(15,23,42,0.8) 0%, rgba(30,41,59,0.6) 100%); }
+        .glass-effect { backdrop-filter: blur(20px); background: rgba(15,23,42,0.9); border-bottom: 1px solid rgba(148,163,184,0.1); }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .animate-slide-up { animation: slideUp 0.8s ease-out forwards; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        .property-card:hover { transform: translateY(-8px); }
+        .parallax { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .modern-card { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .glow-effect { box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+        
+        /* Hero Slider Styles */
+        .hero-slider { position: relative; overflow: hidden; }
+        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+        .slider-dots { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; z-index: 20; }
+        .slider-dot { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s ease; }
+        .slider-dot.active { background: white; transform: scale(1.3); }
+        .slider-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; z-index: 20; }
+        .slider-nav:hover { background: rgba(255,255,255,0.2); }
+        .slider-nav.prev { left: 30px; }
+        .slider-nav.next { right: 30px; }
+
+        /* Morphing background animation */
+        .morphing-bg { animation: morphing 20s ease-in-out infinite; }
+        @keyframes morphing {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+
+        /* Glassmorphism cards */
+        .glass-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        
+        /* Neon glow effect */
+        .neon-glow { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5), 0 0 40px rgba(59, 130, 246, 0.3), 0 0 60px rgba(59, 130, 246, 0.1); }
+        
+        /* Parallax sections */
+        .parallax-section { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+        
+        /* Interactive hover effects */
+        .hover-lift { transition: all 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        /* Gradient borders */
+        .gradient-border { position: relative; background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4); padding: 2px; border-radius: 20px; }
+        .gradient-border-inner { background: white; border-radius: 18px; }
+        
+        /* Typing animation */
+        .typing-animation { overflow: hidden; border-right: 3px solid #3b82f6; white-space: nowrap; animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite; }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: #3b82f6; } }
+        
+        /* Particle effect */
+        .particles { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+        .particle { position: absolute; background: rgba(59, 130, 246, 0.3); border-radius: 50%; animation: float-particle 6s infinite ease-in-out; }
+        @keyframes float-particle { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+        
+        /* Progress bars */
+        .progress-bar { width: 0%; transition: width 2s ease-in-out; }
+        .progress-bar.animate { width: 100%; }
+        
+        /* 3D card effect */
+        .card-3d { transform-style: preserve-3d; transition: transform 0.3s; }
+        .card-3d:hover { transform: rotateY(10deg) rotateX(10deg); }
+        
+        /* Ripple effect */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255,255,255,0.5); transition: width 0.6s, height 0.6s; transform: translate(-50%, -50%); }
+        .ripple:active::before { width: 300px; height: 300px; }
+
+        /* Modern testimonials */
+        .testimonial-card { background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); }
+        .testimonial-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4); border-radius: 20px 20px 0 0; }
+        .testimonial-avatar { position: relative; }
+        .testimonial-avatar::after { content: ''; position: absolute; -top: 2px; -left: 2px; -right: 2px; -bottom: 2px; background: linear-gradient(45deg, #3b82f6, #8b5cf6); border-radius: 50%; z-index: -1; }
+
+        /* Featured locations modern style */
+        .location-card { position: relative; overflow: hidden; border-radius: 24px; }
+        .location-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%); }
+        .location-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, transparent 30%, rgba(59,130,246,0.1) 50%, transparent 70%); opacity: 0; transition: opacity 0.3s ease; z-index: 1; }
+        .location-card:hover::before { opacity: 1; }
+
+        /* Market insights modern cards */
+        .insight-card { background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border: 1px solid rgba(59,130,246,0.1); position: relative; overflow: hidden; }
+        .insight-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4); }
+        .insight-number { background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* News section modern style */
+        .news-card { background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border: 1px solid rgba(59,130,246,0.1); position: relative; overflow: hidden; }
+        .news-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4); }
+        .news-image { position: relative; overflow: hidden; }
+        .news-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, transparent 30%, rgba(59,130,246,0.1) 50%, transparent 70%); opacity: 0; transition: opacity 0.3s ease; }
+        .news-card:hover .news-image::after { opacity: 1; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <header class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="home" class="w-8 h-8 text-blue-500"></i>
+                <span class="text-2xl font-bold text-white">LuxuryEstate</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-blue-400 transition-colors">Home</a>
+                <a href="#properties" class="text-white hover:text-blue-400 transition-colors">Properties</a>
+                <a href="#about" class="text-white hover:text-blue-400 transition-colors">About</a>
+                <a href="#contact" class="text-white hover:text-blue-400 transition-colors">Contact</a>
+                <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105">Get Started</button>
+            </div>
+            <button class="md:hidden text-white" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-slider pt-32">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/hero-slide-1/4693ba693e_0.png" alt="Luxury Villa Exterior" width="1920" height="1080" loading="lazy" decoding="async" class="w-full h-full object-cover block rounded-lg" style="aspect-ratio:1920/1080;">
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-blue-900/60 to-purple-900/80"></div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/hero-slide-2/662cd359e3_0.png" alt="Penthouse Interior" width="1920" height="1080" loading="lazy" decoding="async" class="w-full h-full object-cover block rounded-lg" style="aspect-ratio:1920/1080;">
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-blue-900/60 to-purple-900/80"></div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/hero-slide-3/2629a84eb3_0.png" alt="Waterfront Estate" width="1920" height="1080" loading="lazy" decoding="async" class="w-full h-full object-cover block rounded-lg" style="aspect-ratio:1920/1080;">
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-blue-900/60 to-purple-900/80"></div>
+            </div>
+
+            <!-- Floating elements -->
+            <div class="absolute inset-0">
+                <div class="absolute top-20 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float morphing-bg"></div>
+                <div class="absolute top-40 right-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float morphing-bg" style="animation-delay: 2s;"></div>
+                <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float morphing-bg" style="animation-delay: 4s;"></div>
+            </div>
+
+            <!-- Particles -->
+            <div class="particles">
+                <div class="particle w-2 h-2" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+                <div class="particle w-3 h-3" style="left: 20%; top: 80%; animation-delay: 1s;"></div>
+                <div class="particle w-1 h-1" style="left: 80%; top: 30%; animation-delay: 2s;"></div>
+                <div class="particle w-2 h-2" style="left: 70%; top: 70%; animation-delay: 3s;"></div>
+                <div class="particle w-1 h-1" style="left: 30%; top: 50%; animation-delay: 4s;"></div>
+            </div>
+
+            <!-- Navigation arrows -->
+            <button class="slider-nav prev" onclick="changeSlide(-1)">
+                <i data-lucide="chevron-left" class="w-6 h-6 text-white"></i>
+            </button>
+            <button class="slider-nav next" onclick="changeSlide(1)">
+                <i data-lucide="chevron-right" class="w-6 h-6 text-white"></i>
+            </button>
+
+            <!-- Dots indicator -->
+            <div class="slider-dots">
+                <div class="slider-dot active" onclick="currentSlide(1)"></div>
+                <div class="slider-dot" onclick="currentSlide(2)"></div>
+                <div class="slider-dot" onclick="currentSlide(3)"></div>
+            </div>
+
+            <div class="relative z-10 text-center text-white px-6 max-w-6xl mx-auto animate-fade-in pt-16 pb-8">
+                <h1 class="text-6xl md:text-8xl font-bold mb-16 leading-tight px-8 py-8">Find Your Dream Home with <span class="gradient-text">Confidence</span></h1>
+                <p class="text-xl md:text-2xl mb-16 text-slate-300 max-w-3xl mx-auto">Explore luxury apartments, family homes, and commercial spaces in your city with our trusted real estate experts powered by cutting-edge technology.</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center mb-20">
+                    <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-10 py-4 rounded-xl text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 glow-effect ripple">Explore Properties</button>
+                    <button class="border-2 border-white/30 text-white px-10 py-4 rounded-xl text-lg font-semibold hover:bg-white/10 transition-all backdrop-blur-sm ripple">Get in Touch</button>
+                </div>
+                <div class="modern-card rounded-3xl p-8 max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="text" id="location-input" placeholder="Location" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white/10 backdrop-blur-sm text-white placeholder-slate-300 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="building" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <select id="property-type" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white/10 backdrop-blur-sm text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none">
+                                <option value="">Property Type</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="house">House</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="villa">Villa</option>
+                                <option value="penthouse">Penthouse</option>
+                            </select>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="dollar-sign" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <select id="price-range" class="w-full pl-12 pr-4 py-4 rounded-xl bg-white/10 backdrop-blur-sm text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none">
+                                <option value="">Price Range</option>
+                                <option value="100k-300k">$100k - $300k</option>
+                                <option value="300k-500k">$300k - $500k</option>
+                                <option value="500k-1m">$500k - $1M</option>
+                                <option value="1m+">$1M+</option>
+                            </select>
+                        </div>
+                        <button onclick="performSearch()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-4 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all flex items-center justify-center transform hover:scale-105 ripple">
+                            <i data-lucide="search" class="w-5 h-5 mr-2"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Stats Section -->
+        <section class="py-24 bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+            <div class="absolute inset-0">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-blue-200 rounded-full opacity-20 animate-float"></div>
+                <div class="absolute bottom-10 right-10 w-40 h-40 bg-purple-200 rounded-full opacity-20 animate-float" style="animation-delay: 2s;"></div>
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Why Choose Us</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Experience the future of real estate with our innovative approach and personalized service.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover-lift card-3d">
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="zap" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">AI-Powered Matching</h3>
+                        <p class="text-slate-600 mb-6">Our advanced AI technology matches you with properties that perfectly fit your lifestyle and preferences.</p>
+                        <div class="bg-slate-100 rounded-full h-2 mb-2">
+                            <div class="progress-bar bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full" data-width="95"></div>
+                        </div>
+                        <span class="text-sm text-slate-500">95% Match Accuracy</span>
+                    </div>
+                    <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover-lift card-3d">
+                        <div class="bg-gradient-to-br from-green-500 to-teal-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Verified Properties</h3>
+                        <p class="text-slate-600 mb-6">Every property is thoroughly verified and inspected to ensure quality and authenticity.</p>
+                        <div class="bg-slate-100 rounded-full h-2 mb-2">
+                            <div class="progress-bar bg-gradient-to-r from-green-500 to-teal-600 h-2 rounded-full" data-width="100"></div>
+                        </div>
+                        <span class="text-sm text-slate-500">100% Verified</span>
+                    </div>
+                    <div class="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover-lift card-3d">
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="headphones" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">24/7 Support</h3>
+                        <p class="text-slate-600 mb-6">Our dedicated support team is available around the clock to assist you with any questions.</p>
+                        <div class="bg-slate-100 rounded-full h-2 mb-2">
+                            <div class="progress-bar bg-gradient-to-r from-orange-500 to-red-600 h-2 rounded-full" data-width="100"></div>
+                        </div>
+                        <span class="text-sm text-slate-500">24/7 Available</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Property Showcase -->
+        <section id="properties" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20 animate-slide-up">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6">Featured Properties</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Discover our handpicked selection of premium properties that define luxury living.</p>
+                    
+                    <!-- Property Filter Tabs -->
+                    <div class="flex flex-wrap justify-center gap-4 mt-12">
+                        <button class="property-filter active px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold transition-all hover:scale-105" data-filter="all">All Properties</button>
+                        <button class="property-filter px-6 py-3 rounded-full bg-slate-100 text-slate-600 font-semibold transition-all hover:bg-slate-200 hover:scale-105" data-filter="villa">Villas</button>
+                        <button class="property-filter px-6 py-3 rounded-full bg-slate-100 text-slate-600 font-semibold transition-all hover:bg-slate-200 hover:scale-105" data-filter="penthouse">Penthouses</button>
+                        <button class="property-filter px-6 py-3 rounded-full bg-slate-100 text-slate-600 font-semibold transition-all hover:bg-slate-200 hover:scale-105" data-filter="estate">Estates</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="properties-grid">
+                    <div class="property-card bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover-lift" data-category="villa">
+                        <div class="relative w-full" style="padding-top:60%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/property-1/97fa914187_0.png" alt="Modern Luxury Villa" class="absolute inset-0 w-full h-full object-cover block rounded-lg" width="800" height="480" loading="lazy" decoding="async" style="aspect-ratio:800/480;">
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold">Featured</div>
+                            <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2 cursor-pointer hover:bg-white/30 transition-all">
+                                <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold">Modern Luxury Villa</h3>
+                                <span class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">$1.2M</span>
+                            </div>
+                            <p class="text-slate-600 mb-6 flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>Beverly Hills, CA</p>
+                            <div class="flex items-center space-x-6 text-sm text-slate-500 mb-6">
+                                <span class="flex items-center"><i data-lucide="bed" class="w-4 h-4 mr-1"></i>4 Beds</span>
+                                <span class="flex items-center"><i data-lucide="bath" class="w-4 h-4 mr-1"></i>3 Baths</span>
+                                <span class="flex items-center"><i data-lucide="maximize" class="w-4 h-4 mr-1"></i>3,200 sq ft</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <button class="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 ripple">View Details</button>
+                                <button class="px-4 py-3 border-2 border-slate-200 rounded-xl hover:border-blue-500 transition-all">
+                                    <i data-lucide="phone" class="w-5 h-5 text-slate-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover-lift" data-category="penthouse">
+                        <div class="relative w-full" style="padding-top:60%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/property-2/1bb5aedef1_0.png" alt="Downtown Penthouse" class="absolute inset-0 w-full h-full object-cover block rounded-lg" width="800" height="480" loading="lazy" decoding="async" style="aspect-ratio:800/480;">
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-green-500 to-teal-600 text-white px-3 py-1 rounded-full text-sm font-semibold">New</div>
+                            <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2 cursor-pointer hover:bg-white/30 transition-all">
+                                <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold">Downtown Penthouse</h3>
+                                <span class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">$850K</span>
+                            </div>
+                            <p class="text-slate-600 mb-6 flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>Manhattan, NY</p>
+                            <div class="flex items-center space-x-6 text-sm text-slate-500 mb-6">
+                                <span class="flex items-center"><i data-lucide="bed" class="w-4 h-4 mr-1"></i>3 Beds</span>
+                                <span class="flex items-center"><i data-lucide="bath" class="w-4 h-4 mr-1"></i>2 Baths</span>
+                                <span class="flex items-center"><i data-lucide="maximize" class="w-4 h-4 mr-1"></i>2,100 sq ft</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <button class="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 ripple">View Details</button>
+                                <button class="px-4 py-3 border-2 border-slate-200 rounded-xl hover:border-blue-500 transition-all">
+                                    <i data-lucide="phone" class="w-5 h-5 text-slate-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover-lift" data-category="estate">
+                        <div class="relative w-full" style="padding-top:60%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/property-3/1c5ebb1f18_0.png" alt="Waterfront Estate" class="absolute inset-0 w-full h-full object-cover block rounded-lg" width="800" height="480" loading="lazy" decoding="async" style="aspect-ratio:800/480;">
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-orange-500 to-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">Premium</div>
+                            <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2 cursor-pointer hover:bg-white/30 transition-all">
+                                <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold">Waterfront Estate</h3>
+                                <span class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">$2.5M</span>
+                            </div>
+                            <p class="text-slate-600 mb-6 flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>Malibu, CA</p>
+                            <div class="flex items-center space-x-6 text-sm text-slate-500 mb-6">
+                                <span class="flex items-center"><i data-lucide="bed" class="w-4 h-4 mr-1"></i>5 Beds</span>
+                                <span class="flex items-center"><i data-lucide="bath" class="w-4 h-4 mr-1"></i>4 Baths</span>
+                                <span class="flex items-center"><i data-lucide="maximize" class="w-4 h-4 mr-1"></i>4,800 sq ft</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <button class="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 ripple">View Details</button>
+                                <button class="px-4 py-3 border-2 border-slate-200 rounded-xl hover:border-blue-500 transition-all">
+                                    <i data-lucide="phone" class="w-5 h-5 text-slate-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Categories with Interactive Elements -->
+        <section class="py-24 bg-gradient-to-br from-slate-50 to-purple-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6">Property Categories</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Find the perfect property type that matches your lifestyle and investment goals.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="group bg-white rounded-3xl p-8 text-center hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2 hover-lift glass-card">
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="home" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Buy Properties</h3>
+                        <p class="text-slate-600 mb-6">Find your perfect home to purchase and call your own.</p>
+                        <div class="text-3xl font-bold text-blue-600 mb-2">1,250+</div>
+                        <p class="text-sm text-slate-500">Available Properties</p>
+                    </div>
+                    <div class="group bg-white rounded-3xl p-8 text-center hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2 hover-lift glass-card">
+                        <div class="bg-gradient-to-br from-green-500 to-teal-600 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="key" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Rent Properties</h3>
+                        <p class="text-slate-600 mb-6">Discover rental properties that suit your lifestyle.</p>
+                        <div class="text-3xl font-bold text-green-600 mb-2">850+</div>
+                        <p class="text-sm text-slate-500">Rental Options</p>
+                    </div>
+                    <div class="group bg-white rounded-3xl p-8 text-center hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2 hover-lift glass-card">
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="building-2" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Commercial</h3>
+                        <p class="text-slate-600 mb-6">Explore commercial spaces for your business needs.</p>
+                        <div class="text-3xl font-bold text-orange-600 mb-2">320+</div>
+                        <p class="text-sm text-slate-500">Commercial Spaces</p>
+                    </div>
+                    <div class="group bg-white rounded-3xl p-8 text-center hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2 hover-lift glass-card">
+                        <div class="bg-gradient-to-br from-purple-500 to-pink-600 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform neon-glow">
+                            <i data-lucide="crown" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Luxury Villas</h3>
+                        <p class="text-slate-600 mb-6">Experience the finest in luxury living and comfort.</p>
+                        <div class="text-3xl font-bold text-purple-600 mb-2">180+</div>
+                        <p class="text-sm text-slate-500">Luxury Properties</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced VR Tours Section -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <div class="absolute inset-0">
+                <div class="absolute top-20 right-20 w-64 h-64 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full opacity-10 animate-float"></div>
+                <div class="absolute bottom-20 left-20 w-48 h-48 bg-gradient-to-br from-green-400 to-blue-500 rounded-full opacity-10 animate-float" style="animation-delay: 3s;"></div>
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Virtual Reality Tours</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Experience properties like never before with our immersive VR technology.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative">
+                        <div class="gradient-border">
+                            <div class="gradient-border-inner p-4">
+                                <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/vr-tour/1ed9e0a898_0.png" alt="VR Tour Technology" class="w-full rounded-2xl shadow-2xl object-cover block" width="600" height="400" loading="lazy" decoding="async" style="aspect-ratio:600/400;">
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-semibold animate-bounce">
+                            <i data-lucide="play" class="w-4 h-4 inline mr-1"></i>
+                            Live Demo
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-4xl font-bold mb-6">Step Into Your Future Home</h3>
+                        <p class="text-xl text-slate-600 mb-8">Our cutting-edge VR technology allows you to walk through properties from anywhere in the world. Experience every room, every detail, as if you were actually there.</p>
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-center group">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-8 h-8 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span class="text-slate-700 text-lg">360° immersive property tours</span>
+                            </div>
+                            <div class="flex items-center group">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-8 h-8 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span class="text-slate-700 text-lg">Interactive floor plans and measurements</span>
+                            </div>
+                            <div class="flex items-center group">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-8 h-8 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span class="text-slate-700 text-lg">Virtual furniture placement</span>
+                            </div>
+                            <div class="flex items-center group">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-8 h-8 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span class="text-slate-700 text-lg">Real-time lighting simulation</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 ripple">Try VR Tour</button>
+                            <button class="border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-xl text-lg font-semibold hover:border-blue-500 hover:text-blue-600 transition-all">
+                                <i data-lucide="play" class="w-5 h-5 inline mr-2"></i>
+                                Watch Demo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Home Technology Section -->
+        <section class="py-24 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0">
+                <div class="absolute top-10 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+                <div class="absolute bottom-10 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6">Smart Home Integration</h2>
+                    <p class="text-xl text-slate-300 max-w-3xl mx-auto">Discover properties equipped with the latest smart home technology for modern living.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="glass-card rounded-3xl p-8 text-center hover:bg-white/20 transition-all duration-300 hover-lift">
+                        <div class="bg-gradient-to-br from-blue-400 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="smartphone" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Smart Controls</h3>
+                        <p class="text-slate-300">Control lighting, temperature, and security from your smartphone.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-8 text-center hover:bg-white/20 transition-all duration-300 hover-lift">
+                        <div class="bg-gradient-to-br from-green-400 to-green-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="leaf" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Energy Efficient</h3>
+                        <p class="text-slate-300">Smart systems that optimize energy usage and reduce costs.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-8 text-center hover:bg-white/20 transition-all duration-300 hover-lift">
+                        <div class="bg-gradient-to-br from-purple-400 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="shield" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Advanced Security</h3>
+                        <p class="text-slate-300">AI-powered security systems with facial recognition.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-8 text-center hover:bg-white/20 transition-all duration-300 hover-lift">
+                        <div class="bg-gradient-to-br from-orange-400 to-orange-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="mic" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Voice Assistant</h3>
+                        <p class="text-slate-300">Integrated voice control for hands-free home management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 bg-gradient-to-br from-slate-50 to-blue-50">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative w-full" style="padding-top:75%">
+                        <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/about-team/ca0ffb35b6_0.png" alt="Real estate team" class="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-2xl block rounded-lg" width="800" height="600" loading="lazy" decoding="async" style="aspect-ratio:800/600;">
+                    </div>
+                    <div>
+                        <h2 class="text-5xl md:text-6xl font-bold mb-8">A Trusted Partner in Real Estate</h2>
+                        <p class="text-xl text-slate-600 mb-10 leading-relaxed">With over a decade of experience in luxury real estate, we've built our reputation on trust, professionalism, and delivering exceptional results for our clients. Our dedicated team of experts is committed to making your property dreams a reality.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                            <div class="text-center">
+                                <div class="text-5xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent mb-2" data-counter="500">0</div>
+                                <p class="text-slate-600 font-semibold">Homes Sold</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-5xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent mb-2" data-counter="1000">0</div>
+                                <p class="text-slate-600 font-semibold">Happy Clients</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-5xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent mb-2" data-counter="10">0</div>
+                                <p class="text-slate-600 font-semibold">Years Experience</p>
+                            </div>
+                        </div>
+                        <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105">Learn More About Us</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Testimonials Section -->
+        <section class="py-24 bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+            <div class="absolute inset-0">
+                <div class="absolute top-20 left-20 w-32 h-32 bg-blue-200 rounded-full opacity-20 animate-float"></div>
+                <div class="absolute bottom-20 right-20 w-40 h-40 bg-purple-200 rounded-full opacity-20 animate-float" style="animation-delay: 2s;"></div>
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">What Our Clients Say</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Don't just take our word for it. Here's what our satisfied clients have to say about their experience.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="testimonial-card relative rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 hover-lift card-3d">
+                        <div class="flex items-center mb-6">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-slate-500 font-semibold">5.0</span>
+                        </div>
+                        <div class="mb-6">
+                            <i data-lucide="quote" class="w-8 h-8 text-blue-500 mb-4"></i>
+                            <p class="text-slate-700 text-lg leading-relaxed">"The team made our home buying process incredibly smooth. Their expertise and attention to detail exceeded our expectations. We found our dream home within weeks!"</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="testimonial-avatar relative">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client testimonial" class="w-16 h-16 rounded-full mr-4 border-2 border-white shadow-lg" width="64" height="64" loading="lazy" decoding="async">
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg text-slate-800">Michael Johnson</p>
+                                <p class="text-sm text-slate-500">Homeowner • Beverly Hills</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card relative rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 hover-lift card-3d">
+                        <div class="flex items-center mb-6">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-slate-500 font-semibold">5.0</span>
+                        </div>
+                        <div class="mb-6">
+                            <i data-lucide="quote" class="w-8 h-8 text-purple-500 mb-4"></i>
+                            <p class="text-slate-700 text-lg leading-relaxed">"Professional, knowledgeable, and truly caring. They understood exactly what we were looking for and delivered beyond our expectations. Highly recommended!"</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="testimonial-avatar relative">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client testimonial" class="w-16 h-16 rounded-full mr-4 border-2 border-white shadow-lg" width="64" height="64" loading="lazy" decoding="async">
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg text-slate-800">Sarah Williams</p>
+                                <p class="text-sm text-slate-500">Property Investor • Manhattan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card relative rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 hover-lift card-3d">
+                        <div class="flex items-center mb-6">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-slate-500 font-semibold">5.0</span>
+                        </div>
+                        <div class="mb-6">
+                            <i data-lucide="quote" class="w-8 h-8 text-green-500 mb-4"></i>
+                            <p class="text-slate-700 text-lg leading-relaxed">"From start to finish, the experience was exceptional. Their market knowledge and negotiation skills saved us thousands. We couldn't be happier with our new home."</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="testimonial-avatar relative">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client testimonial" class="w-16 h-16 rounded-full mr-4 border-2 border-white shadow-lg" width="64" height="64" loading="lazy" decoding="async">
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg text-slate-800">David Chen</p>
+                                <p class="text-sm text-slate-500">First-time Buyer • Malibu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Featured Locations</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Explore prime neighborhoods and discover the perfect location for your next home.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="location-card group cursor-pointer transform hover:scale-105 transition-all duration-500 hover-lift">
+                        <div class="relative w-full" style="padding-top:75%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/location-1/23a563992e_0.png" alt="Beverly Hills" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 block rounded-lg" width="800" height="600" loading="lazy" decoding="async" style="aspect-ratio:800/600;">
+                        </div>
+                        <div class="location-overlay absolute inset-0"></div>
+                        <div class="absolute bottom-8 left-8 text-white z-10">
+                            <div class="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-4 inline-block">
+                                <span class="text-sm font-semibold">Premium Location</span>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-2">Beverly Hills</h3>
+                            <p class="text-slate-200 text-lg flex items-center">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                                125 Properties Available
+                            </p>
+                        </div>
+                    </div>
+                    <div class="location-card group cursor-pointer transform hover:scale-105 transition-all duration-500 hover-lift">
+                        <div class="relative w-full" style="padding-top:75%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/location-2/1526d3e870_0.png" alt="Manhattan" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 block rounded-lg" width="800" height="600" loading="lazy" decoding="async" style="aspect-ratio:800/600;">
+                        </div>
+                        <div class="location-overlay absolute inset-0"></div>
+                        <div class="absolute bottom-8 left-8 text-white z-10">
+                            <div class="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-4 inline-block">
+                                <span class="text-sm font-semibold">Urban Living</span>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-2">Manhattan</h3>
+                            <p class="text-slate-200 text-lg flex items-center">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                                89 Properties Available
+                            </p>
+                        </div>
+                    </div>
+                    <div class="location-card group cursor-pointer transform hover:scale-105 transition-all duration-500 hover-lift">
+                        <div class="relative w-full" style="padding-top:75%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/location-3/0aad9adabc_0.png" alt="Malibu" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 block rounded-lg" width="800" height="600" loading="lazy" decoding="async" style="aspect-ratio:800/600;">
+                        </div>
+                        <div class="location-overlay absolute inset-0"></div>
+                        <div class="absolute bottom-8 left-8 text-white z-10">
+                            <div class="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-4 inline-block">
+                                <span class="text-sm font-semibold">Coastal Paradise</span>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-2">Malibu</h3>
+                            <p class="text-slate-200 text-lg flex items-center">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                                67 Properties Available
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Insights Section -->
+        <section class="py-24 bg-gradient-to-br from-slate-50 to-blue-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Market Insights</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Stay ahead with real-time market data and trends in luxury real estate.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <div class="insight-card rounded-3xl p-8 text-center hover-lift transition-all duration-500 hover:shadow-2xl">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="insight-number text-4xl font-bold mb-2">+12.5%</div>
+                        <p class="text-slate-700 font-semibold text-lg mb-2">Market Growth</p>
+                        <p class="text-sm text-slate-500">Year over year increase</p>
+                        <div class="mt-4 bg-blue-100 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="insight-card rounded-3xl p-8 text-center hover-lift transition-all duration-500 hover:shadow-2xl">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="clock" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="insight-number text-4xl font-bold mb-2">18 Days</div>
+                        <p class="text-slate-700 font-semibold text-lg mb-2">Avg. Sale Time</p>
+                        <p class="text-sm text-slate-500">For luxury properties</p>
+                        <div class="mt-4 bg-green-100 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="insight-card rounded-3xl p-8 text-center hover-lift transition-all duration-500 hover:shadow-2xl">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="dollar-sign" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="insight-number text-4xl font-bold mb-2">$2.1M</div>
+                        <p class="text-slate-700 font-semibold text-lg mb-2">Avg. Price</p>
+                        <p class="text-sm text-slate-500">Premium locations</p>
+                        <div class="mt-4 bg-purple-100 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="insight-card rounded-3xl p-8 text-center hover-lift transition-all duration-500 hover:shadow-2xl">
+                        <div class="bg-gradient-to-br from-orange-500 to-orange-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="heart" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="insight-number text-4xl font-bold mb-2">95%</div>
+                        <p class="text-slate-700 font-semibold text-lg mb-2">Client Satisfaction</p>
+                        <p class="text-sm text-slate-500">Based on reviews</p>
+                        <div class="mt-4 bg-orange-100 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-orange-500 to-orange-600 h-2 rounded-full" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Latest News & Insights</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Stay informed with the latest real estate trends, market insights, and property investment tips.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="news-card rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover-lift">
+                        <div class="news-image relative w-full" style="padding-top:60%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/blog-1/59f4b88b4b_0.png" alt="Real estate market trends" class="absolute inset-0 w-full h-full object-cover block rounded-lg" width="800" height="480" loading="lazy" decoding="async" style="aspect-ratio:800/480;">
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+                                <i data-lucide="trending-up" class="w-4 h-4 inline mr-1"></i>
+                                Market Analysis
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center text-sm text-slate-500 mb-4">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                                March 15, 2024
+                                <span class="mx-2">•</span>
+                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i>
+                                5 min read
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-slate-800">2024 Real Estate Market Trends to Watch</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">Discover the key trends shaping the luxury real estate market this year and what they mean for buyers and sellers.</p>
+                            <a href="#" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors flex items-center group">
+                                Read More 
+                                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="news-card rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover-lift">
+                        <div class="news-image relative w-full" style="padding-top:60%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/blog-2/d480347db6_0.png" alt="Home buying tips" class="absolute inset-0 w-full h-full object-cover block rounded-lg" width="800" height="480" loading="lazy" decoding="async" style="aspect-ratio:800/480;">
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+                                <i data-lucide="home" class="w-4 h-4 inline mr-1"></i>
+                                Buying Guide
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center text-sm text-slate-500 mb-4">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                                March 12, 2024
+                                <span class="mx-2">•</span>
+                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i>
+                                7 min read
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-slate-800">First-Time Home Buyer's Complete Guide</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">Everything you need to know about purchasing your first home, from financing to closing day.</p>
+                            <a href="#" class="text-purple-600 font-semibold hover:text-purple-700 transition-colors flex items-center group">
+                                Read More 
+                                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="news-card rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover-lift">
+                        <div class="news-image relative w-full" style="padding-top:60%">
+                            <img src="https://cdn.ailandingpage.ai/landingpage_io/user_generate/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/ce076f5e-55e8-49b1-99b6-7ee0d5d5fd91/blog-3/195e50d6ed_0.png" alt="Investment strategies" class="absolute inset-0 w-full h-full object-cover block rounded-lg" width="800" height="480" loading="lazy" decoding="async" style="aspect-ratio:800/480;">
+                            <div class="absolute top-4 left-4 bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+                                <i data-lucide="bar-chart" class="w-4 h-4 inline mr-1"></i>
+                                Investment
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center text-sm text-slate-500 mb-4">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                                March 10, 2024
+                                <span class="mx-2">•</span>
+                                <i data-lucide="clock" class="w-4 h-4 mr-1"></i>
+                                6 min read
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-slate-800">Smart Real Estate Investment Strategies</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">Learn proven strategies to build wealth through strategic real estate investments in today's market.</p>
+                            <a href="#" class="text-green-600 font-semibold hover:text-green-700 transition-colors flex items-center group">
+                                Read More 
+                                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900"></div>
+            <div class="absolute inset-0">
+                <div class="absolute top-20 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+                <div class="absolute bottom-20 right-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+            </div>
+            <div class="relative z-10 container mx-auto px-6 text-center text-white">
+                <h2 class="text-5xl md:text-7xl font-bold mb-8">Ready to Discover Your Next Home?</h2>
+                <p class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto">Let our expert team guide you through every step of your real estate journey. Your dream property is just a conversation away.</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-10 py-4 rounded-xl text-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 glow-effect ripple">Contact Us Today</button>
+                    <button class="border-2 border-white/30 text-white px-10 py-4 rounded-xl text-lg font-semibold hover:bg-white/10 transition-all backdrop-blur-sm ripple">Schedule a Visit</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-slate-900 text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center space-x-2 mb-8">
+                        <i data-lucide="home" class="w-8 h-8 text-blue-500"></i>
+                        <span class="text-2xl font-bold">LuxuryEstate</span>
+                    </div>
+                    <p class="text-slate-400 mb-8 text-lg">Your trusted partner in finding the perfect luxury property. Experience excellence in real estate.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-8">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Home</a></li>
+                        <li><a href="#properties" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Properties</a></li>
+                        <li><a href="#about" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">About Us</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-8">Services</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Buy Properties</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Rent Properties</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Property Management</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors text-lg">Investment Consulting</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-8">Contact Info</h3>
+                    <div class="space-y-4">
+                        <p class="text-slate-400 flex items-center text-lg"><i data-lucide="map-pin" class="w-5 h-5 mr-3"></i>123 Luxury Avenue, Manhattan, NY 10001</p>
+                        <p class="text-slate-400 flex items-center text-lg"><i data-lucide="phone" class="w-5 h-5 mr-3"></i>+1 (555) 123-4567</p>
+                        <p class="text-slate-400 flex items-center text-lg"><i data-lucide="mail" class="w-5 h-5 mr-3"></i>info@luxuryestate.com</p>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 rounded-l-xl bg-slate-800 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button class="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 rounded-r-xl hover:from-blue-600 hover:to-purple-700 transition-all">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-400 text-lg">
+                <p>&copy; 2024 LuxuryEstate. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-gradient-to-r from-blue-500 to-purple-600 text-white w-14 h-14 rounded-full shadow-2xl hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-110 opacity-0 pointer-events-none">
+        <i data-lucide="arrow-up" class="w-6 h-6 mx-auto"></i>
+    </button>
+
+    <script>
+        // Hero Slider functionality
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        function changeSlide(direction) {
+            if (direction === 1) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+
+        // Auto-advance slides every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Search functionality
+        function performSearch() {
+            const location = document.getElementById('location-input').value;
+            const propertyType = document.getElementById('property-type').value;
+            const priceRange = document.getElementById('price-range').value;
+            
+            // Show search results notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-4 rounded-xl shadow-2xl z-50 transform translate-x-full transition-transform duration-300';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i data-lucide="search" class="w-5 h-5 mr-3"></i>
+                    <div>
+                        <p class="font-semibold">Searching Properties...</p>
+                        <p class="text-sm opacity-90">${location || 'All locations'} • ${propertyType || 'All types'} • ${priceRange || 'All prices'}</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Animate notification
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Property filter functionality
+        const filterButtons = document.querySelectorAll('.property-filter');
+        const propertyCards = document.querySelectorAll('.property-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                button.classList.add('active', 'bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'text-white');
+                button.classList.remove('bg-slate-100', 'text-slate-600');
+                
+                // Filter properties
+                propertyCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease-in-out';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Progress bar animation
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const animateProgressBars = () => {
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                bar.style.width = width + '%';
+                bar.classList.add('animate');
+            });
+        };
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-effect');
+            } else {
+                navbar.classList.remove('glass-effect');
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.style.opacity = '1';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('[data-counter]');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-counter'));
+                const current = parseInt(counter.textContent);
+                const increment = target / 100;
+                
+                if (current < target) {
+                    counter.textContent = Math.ceil(current + increment);
+                    setTimeout(animateCounters, 20);
+                }
+            });
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    if (entry.target.querySelector('[data-counter]')) {
+                        animateCounters();
+                    }
+                    if (entry.target.querySelector('.progress-bar')) {
+                        animateProgressBars();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => {
+            console.log('Mobile menu clicked');
+        });
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
